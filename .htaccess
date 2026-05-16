@@ -1,0 +1,26 @@
+Options -Indexes
+DirectoryIndex index.php index.html
+ErrorDocument 404 /404.php
+RewriteEngine On
+
+# Pasar el header Authorization a PHP (Apache lo elimina por defecto)
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+
+# /ruta/slug → ruta.php?slug=slug
+RewriteRule ^ruta/([a-z0-9]+)/?$ ruta.php?slug=$1 [L,QSA]
+
+# /rutas → rutas.php
+RewriteRule ^rutas/?$ rutas.php [L]
+
+# /perfil → perfil.php
+RewriteRule ^perfil/?$ perfil.php [L]
+
+# /rutas → rutas.php (ya existe)
+# /admin → admin/index.php (ya existe)
+
+# Cualquier otro path que no sea archivo real → index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(?!api/)(.*)$ index.php [L]

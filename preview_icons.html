@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrotaRoad — Selector de iconos de nivel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Inter',sans-serif; background:#0f1a12; color:#f0f7f2; min-height:100vh; }
+
+header {
+  padding:2.5rem 2rem 1.5rem;
+  text-align:center;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+header h1 { font-size:1.5rem; font-weight:800; color:#e8a030; letter-spacing:-0.5px; }
+header p  { font-size:0.85rem; color:rgba(255,255,255,0.45); margin-top:0.4rem; }
+
+.page { max-width:1000px; margin:0 auto; padding:2rem 1rem 4rem; }
+
+/* Opción card */
+.opcion {
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.09);
+  border-radius:16px;
+  padding:1.75rem 2rem;
+  margin-bottom:1.5rem;
+  cursor:pointer;
+  transition:all 0.2s;
+  position:relative;
+}
+.opcion:hover { border-color:rgba(232,160,48,0.5); background:rgba(232,160,48,0.04); }
+.opcion.selected { border-color:#e8a030; background:rgba(232,160,48,0.07); }
+.opcion.selected::after {
+  content:'✓ ELEGIDO';
+  position:absolute; top:1rem; right:1.25rem;
+  font-family:'Oswald',sans-serif; font-size:0.65rem; letter-spacing:2px;
+  color:#e8a030; background:rgba(232,160,48,0.12);
+  padding:3px 10px; border-radius:20px; border:1px solid rgba(232,160,48,0.3);
+}
+
+.opcion-hdr {
+  display:flex; align-items:center; gap:0.75rem; margin-bottom:1.5rem;
+}
+.opcion-letra {
+  width:32px; height:32px; border-radius:8px;
+  background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:0.85rem; color:rgba(255,255,255,0.6);
+  flex-shrink:0;
+}
+.opcion.selected .opcion-letra { background:rgba(232,160,48,0.2); color:#e8a030; border-color:rgba(232,160,48,0.4); }
+.opcion-nombre { font-weight:700; font-size:1rem; color:white; }
+.opcion-desc  { font-size:0.78rem; color:rgba(255,255,255,0.45); margin-top:1px; }
+
+/* Fila de 5 iconos */
+.icons-row {
+  display:flex; gap:1.25rem; align-items:flex-start; flex-wrap:wrap;
+}
+.icon-cell { display:flex; flex-direction:column; align-items:center; gap:0.5rem; }
+.icon-cell .lbl {
+  font-size:0.62rem; color:rgba(255,255,255,0.35);
+  font-family:'Oswald',sans-serif; letter-spacing:1.5px; text-transform:uppercase;
+  text-align:center;
+}
+
+/* ══ OPCIÓN A — App colorida (rounded square + emoji) ══ */
+.app-icon {
+  width:60px; height:60px; border-radius:16px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.75rem; flex-shrink:0;
+  box-shadow:0 4px 16px rgba(0,0,0,0.4);
+}
+.app-a1 { background:linear-gradient(135deg,#FF8C42,#FF5722); }
+.app-a2 { background:linear-gradient(135deg,#42A5F5,#1565C0); }
+.app-a3 { background:linear-gradient(135deg,#66BB6A,#2E7D32); }
+.app-a4 { background:linear-gradient(135deg,#AB47BC,#6A1B9A); }
+.app-a5 { background:linear-gradient(135deg,#FFD54F,#FF8F00); }
+
+/* ══ OPCIÓN B — Flat filled (Google Material style) ══ */
+.flat-icon {
+  width:60px; height:60px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.flat-b1 { background:#FFF3E0; }
+.flat-b2 { background:#E3F2FD; }
+.flat-b3 { background:#E8F5E9; }
+.flat-b4 { background:#F3E5F5; }
+.flat-b5 { background:#FFF8E1; }
+.flat-icon svg { width:30px; height:30px; }
+
+/* ══ OPCIÓN C — Línea moderna gruesa (Stripe/Vercel) ══ */
+.line-icon {
+  width:60px; height:60px; border-radius:14px;
+  background:rgba(255,255,255,0.06);
+  border:1.5px solid rgba(255,255,255,0.12);
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.line-icon svg {
+  width:28px; height:28px;
+  fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;
+}
+.line-c1 svg { stroke:#FF8C42; }
+.line-c2 svg { stroke:#42A5F5; }
+.line-c3 svg { stroke:#66BB6A; }
+.line-c4 svg { stroke:#AB47BC; }
+.line-c5 svg { stroke:#FFD54F; }
+
+/* ══ OPCIÓN D — Badge hexagonal gaming ══ */
+.hex-wrap { width:60px; height:68px; position:relative; flex-shrink:0; }
+.hex-wrap svg.hex-bg { width:100%; height:100%; position:absolute; inset:0; }
+.hex-wrap .hex-inner {
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  padding-bottom:4px;
+  font-size:1.4rem;
+}
+.hex-wrap svg.hex-icon {
+  width:26px; height:26px; fill:white;
+  position:absolute; left:50%; top:50%;
+  transform:translate(-50%,-52%);
+}
+
+/* ══ OPCIÓN E — Glassmorphism / Neubrutalism ══ */
+.glass-icon {
+  width:60px; height:60px; border-radius:18px;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; position:relative; overflow:hidden;
+  font-size:1.6rem;
+}
+.glass-icon::before {
+  content:''; position:absolute; inset:0;
+  backdrop-filter:blur(8px);
+}
+.glass-e1 { background:rgba(255,140,66,0.25); border:1.5px solid rgba(255,140,66,0.5); box-shadow:inset 0 1px 0 rgba(255,255,255,0.2); }
+.glass-e2 { background:rgba(66,165,245,0.25); border:1.5px solid rgba(66,165,245,0.5); box-shadow:inset 0 1px 0 rgba(255,255,255,0.2); }
+.glass-e3 { background:rgba(102,187,106,0.25); border:1.5px solid rgba(102,187,106,0.5); box-shadow:inset 0 1px 0 rgba(255,255,255,0.2); }
+.glass-e4 { background:rgba(171,71,188,0.25); border:1.5px solid rgba(171,71,188,0.5); box-shadow:inset 0 1px 0 rgba(255,255,255,0.2); }
+.glass-e5 { background:rgba(255,213,79,0.25); border:1.5px solid rgba(255,213,79,0.5); box-shadow:inset 0 1px 0 rgba(255,255,255,0.2); }
+
+/* CTA */
+.cta-bar {
+  position:fixed; bottom:0; left:0; right:0;
+  background:rgba(15,26,18,0.95); backdrop-filter:blur(12px);
+  border-top:1px solid rgba(255,255,255,0.08);
+  padding:1rem 2rem;
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  flex-wrap:wrap;
+}
+.cta-bar p { font-size:0.82rem; color:rgba(255,255,255,0.5); }
+.cta-bar strong { color:white; }
+.cta-btns { display:flex; gap:0.75rem; flex-wrap:wrap; }
+.cta-btn {
+  background:#e8a030; color:#0f1a12; border:none;
+  padding:0.55rem 1.4rem; border-radius:8px;
+  font-family:'Oswald',sans-serif; font-size:0.78rem; letter-spacing:1.5px;
+  cursor:pointer; font-weight:600; transition:all 0.15s;
+}
+.cta-btn:hover { background:#ffb84d; }
+.cta-btn.sec { background:rgba(255,255,255,0.08); color:white; }
+.cta-btn.sec:hover { background:rgba(255,255,255,0.14); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>TrotaRoad — Iconos de nivel</h1>
+  <p>Haz click en el estilo que más te guste</p>
+</header>
+
+<div class="page">
+
+  <!-- ══ OPCIÓN A ══ -->
+  <div class="opcion" onclick="elegir('A',this)">
+    <div class="opcion-hdr">
+      <div class="opcion-letra">A</div>
+      <div>
+        <div class="opcion-nombre">App colorida — gradientes vivos</div>
+        <div class="opcion-desc">Cuadrado redondeado con gradiente + emoji grande. Estilo Duolingo, Notion, iPhone apps.</div>
+      </div>
+    </div>
+    <div class="icons-row">
+      <div class="icon-cell">
+        <div class="app-icon app-a1">🔭</div>
+        <div class="lbl">Curioso</div>
+      </div>
+      <div class="icon-cell">
+        <div class="app-icon app-a2">🚗</div>
+        <div class="lbl">Viajero</div>
+      </div>
+      <div class="icon-cell">
+        <div class="app-icon app-a3">⛺</div>
+        <div class="lbl">Aventurero</div>
+      </div>
+      <div class="icon-cell">
+        <div class="app-icon app-a4">🚐</div>
+        <div class="lbl">Nómada</div>
+      </div>
+      <div class="icon-cell">
+        <div class="app-icon app-a5">🏁</div>
+        <div class="lbl">TrotaRoad</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ OPCIÓN B ══ -->
+  <div class="opcion" onclick="elegir('B',this)">
+    <div class="opcion-hdr">
+      <div class="opcion-letra">B</div>
+      <div>
+        <div class="opcion-nombre">Flat filled — círculo pastel + icono color</div>
+        <div class="opcion-desc">Fondo suave, icono sólido de color. Estilo Google Maps, Material 3, Airbnb.</div>
+      </div>
+    </div>
+    <div class="icons-row">
+      <div class="icon-cell">
+        <div class="flat-icon flat-b1">
+          <!-- binoculars filled -->
+          <svg viewBox="0 0 24 24" fill="#FF5722">
+            <path d="M9 4H7a3 3 0 0 0-3 3v4H2v2a5 5 0 0 0 5 5 5 5 0 0 0 5-5v-2h-1V7a1 1 0 0 0-1-1H9V4zm6 0v2h-1a1 1 0 0 0-1 1v4h-1v2a5 5 0 0 0 5 5 5 5 0 0 0 5-5v-2h-2V7a3 3 0 0 0-3-3h-2z"/>
+          </svg>
+        </div>
+        <div class="lbl">Curioso</div>
+      </div>
+      <div class="icon-cell">
+        <div class="flat-icon flat-b2">
+          <!-- car filled -->
+          <svg viewBox="0 0 24 24" fill="#1565C0">
+            <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/>
+          </svg>
+        </div>
+        <div class="lbl">Viajero</div>
+      </div>
+      <div class="icon-cell">
+        <div class="flat-icon flat-b3">
+          <!-- tent/mountain filled -->
+          <svg viewBox="0 0 24 24" fill="#2E7D32">
+            <path d="M14 6l-1-2H5v17h2v-7h5.6l1 2H20V6h-6zm4 8h-3.4l-1-2H7V6h5.6l1 2H18v6z"/>
+          </svg>
+        </div>
+        <div class="lbl">Aventurero</div>
+      </div>
+      <div class="icon-cell">
+        <div class="flat-icon flat-b4">
+          <!-- van/directions filled -->
+          <svg viewBox="0 0 24 24" fill="#6A1B9A">
+            <path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+          </svg>
+        </div>
+        <div class="lbl">Nómada</div>
+      </div>
+      <div class="icon-cell">
+        <div class="flat-icon flat-b5">
+          <!-- trophy filled -->
+          <svg viewBox="0 0 24 24" fill="#FF8F00">
+            <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94C8.02 14.47 9.41 15.5 11 15.93V18H8v2h8v-2h-3v-2.07c1.59-.43 2.98-1.46 3.61-2.99C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM7 10.82C5.84 10.4 5 9.3 5 8V7h2v3.82zM19 8c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
+          </svg>
+        </div>
+        <div class="lbl">TrotaRoad</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ OPCIÓN C ══ -->
+  <div class="opcion" onclick="elegir('C',this)">
+    <div class="opcion-hdr">
+      <div class="opcion-letra">C</div>
+      <div>
+        <div class="opcion-nombre">Línea gruesa de color — dark mode</div>
+        <div class="opcion-desc">Cuadrado oscuro + icono de línea en color vivo. Estilo Stripe, Linear, Vercel.</div>
+      </div>
+    </div>
+    <div class="icons-row">
+      <div class="icon-cell">
+        <div class="line-icon line-c1">
+          <svg viewBox="0 0 24 24"><circle cx="6" cy="14" r="3"/><circle cx="18" cy="14" r="3"/><path d="M3 14v-3a2 2 0 0 1 2-2h1l3-5h6l3 5h1a2 2 0 0 1 2 2v3"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+        </div>
+        <div class="lbl">Curioso</div>
+      </div>
+      <div class="icon-cell">
+        <div class="line-icon line-c2">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="9"/><line x1="12" y1="15" x2="12" y2="22"/><line x1="2" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="22" y2="12"/></svg>
+        </div>
+        <div class="lbl">Viajero</div>
+      </div>
+      <div class="icon-cell">
+        <div class="line-icon line-c3">
+          <svg viewBox="0 0 24 24"><path d="M3 17l5-9 4 6 3-4 4 7H3z"/><path d="M22 17H2"/></svg>
+        </div>
+        <div class="lbl">Aventurero</div>
+      </div>
+      <div class="icon-cell">
+        <div class="line-icon line-c4">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg>
+        </div>
+        <div class="lbl">Nómada</div>
+      </div>
+      <div class="icon-cell">
+        <div class="line-icon line-c5">
+          <svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 15v-1a2 2 0 0 0-2-2H6v-2"/><path d="M14 15v-1a2 2 0 0 1 2-2h2v-2"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+        </div>
+        <div class="lbl">TrotaRoad</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ OPCIÓN D ══ -->
+  <div class="opcion" onclick="elegir('D',this)">
+    <div class="opcion-hdr">
+      <div class="opcion-letra">D</div>
+      <div>
+        <div class="opcion-nombre">Badge de achievement — estilo gaming</div>
+        <div class="opcion-desc">Escudo / hexágono con icono blanco. Estilo Xbox Achievements, Steam, RPG.</div>
+      </div>
+    </div>
+    <div class="icons-row">
+      <div class="icon-cell">
+        <div class="hex-wrap">
+          <svg class="hex-bg" viewBox="0 0 60 68">
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF8C42"/><stop offset="100%" stop-color="#D84315"/></linearGradient></defs>
+            <polygon points="30,2 56,16 56,52 30,66 4,52 4,16" fill="url(#g1)" stroke="#FF6D00" stroke-width="1.5"/>
+            <polygon points="30,7 51,19 51,49 30,61 9,49 9,19" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+          </svg>
+          <div class="hex-inner">🔭</div>
+        </div>
+        <div class="lbl">Curioso</div>
+      </div>
+      <div class="icon-cell">
+        <div class="hex-wrap">
+          <svg class="hex-bg" viewBox="0 0 60 68">
+            <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#42A5F5"/><stop offset="100%" stop-color="#0D47A1"/></linearGradient></defs>
+            <polygon points="30,2 56,16 56,52 30,66 4,52 4,16" fill="url(#g2)" stroke="#1565C0" stroke-width="1.5"/>
+            <polygon points="30,7 51,19 51,49 30,61 9,49 9,19" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+          </svg>
+          <div class="hex-inner">🚗</div>
+        </div>
+        <div class="lbl">Viajero</div>
+      </div>
+      <div class="icon-cell">
+        <div class="hex-wrap">
+          <svg class="hex-bg" viewBox="0 0 60 68">
+            <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#66BB6A"/><stop offset="100%" stop-color="#1B5E20"/></linearGradient></defs>
+            <polygon points="30,2 56,16 56,52 30,66 4,52 4,16" fill="url(#g3)" stroke="#2E7D32" stroke-width="1.5"/>
+            <polygon points="30,7 51,19 51,49 30,61 9,49 9,19" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+          </svg>
+          <div class="hex-inner">⛺</div>
+        </div>
+        <div class="lbl">Aventurero</div>
+      </div>
+      <div class="icon-cell">
+        <div class="hex-wrap">
+          <svg class="hex-bg" viewBox="0 0 60 68">
+            <defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#CE93D8"/><stop offset="100%" stop-color="#4A148C"/></linearGradient></defs>
+            <polygon points="30,2 56,16 56,52 30,66 4,52 4,16" fill="url(#g4)" stroke="#6A1B9A" stroke-width="1.5"/>
+            <polygon points="30,7 51,19 51,49 30,61 9,49 9,19" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+          </svg>
+          <div class="hex-inner">🚐</div>
+        </div>
+        <div class="lbl">Nómada</div>
+      </div>
+      <div class="icon-cell">
+        <div class="hex-wrap">
+          <svg class="hex-bg" viewBox="0 0 60 68">
+            <defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFE57F"/><stop offset="100%" stop-color="#E65100"/></linearGradient></defs>
+            <polygon points="30,2 56,16 56,52 30,66 4,52 4,16" fill="url(#g5)" stroke="#FF6F00" stroke-width="1.5"/>
+            <polygon points="30,7 51,19 51,49 30,61 9,49 9,19" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+          </svg>
+          <div class="hex-inner">🏁</div>
+        </div>
+        <div class="lbl">TrotaRoad</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ OPCIÓN E ══ -->
+  <div class="opcion" onclick="elegir('E',this)">
+    <div class="opcion-hdr">
+      <div class="opcion-letra">E</div>
+      <div>
+        <div class="opcion-nombre">Glassmorphism — cristal con color</div>
+        <div class="opcion-desc">Cuadrado translúcido con borde de color y brillo interior. Estilo iOS 17, macOS Sonoma.</div>
+      </div>
+    </div>
+    <div class="icons-row">
+      <div class="icon-cell">
+        <div class="glass-icon glass-e1">🔭</div>
+        <div class="lbl">Curioso</div>
+      </div>
+      <div class="icon-cell">
+        <div class="glass-icon glass-e2">🚗</div>
+        <div class="lbl">Viajero</div>
+      </div>
+      <div class="icon-cell">
+        <div class="glass-icon glass-e3">⛺</div>
+        <div class="lbl">Aventurero</div>
+      </div>
+      <div class="icon-cell">
+        <div class="glass-icon glass-e4">🚐</div>
+        <div class="lbl">Nómada</div>
+      </div>
+      <div class="icon-cell">
+        <div class="glass-icon glass-e5">🏁</div>
+        <div class="lbl">TrotaRoad</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="height:80px"></div>
+</div>
+
+<div class="cta-bar">
+  <p id="cta-txt">← Haz click en un estilo para seleccionarlo</p>
+  <div class="cta-btns">
+    <button class="cta-btn sec" onclick="window.location='/'">← Volver al sitio</button>
+    <button class="cta-btn" id="cta-apply" style="display:none" onclick="alert('Dile a Claude qué opción elegiste y lo aplica en segundos')">Aplicar estilo elegido →</button>
+  </div>
+</div>
+
+<script>
+let elegida = null;
+function elegir(letra, el) {
+  document.querySelectorAll('.opcion').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  elegida = letra;
+  const nombres = {
+    A:'App colorida — gradientes vivos',
+    B:'Flat filled — círculo pastel',
+    C:'Línea gruesa de color — dark mode',
+    D:'Badge de achievement — gaming',
+    E:'Glassmorphism — cristal con color'
+  };
+  document.getElementById('cta-txt').innerHTML = `Elegida: <strong>Opción ${letra} — ${nombres[letra]}</strong>`;
+  document.getElementById('cta-apply').style.display = 'inline-block';
+}
+</script>
+</body>
+</html>
